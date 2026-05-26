@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FireFit Pro · Fitness Management Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <div class="splash-logo">FF</div>
+      <p class="splash-title">FireFit Pro</p>
+      <p class="splash-subtitle">Loading your fitness dashboard...</p>
+      <div class="splash-bar">
+        <div class="splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-root">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="nav-logo" onclick="scrollToSection('top')">
+          <div class="logo-badge">FF</div>
+          <div class="logo-text">FireFit Pro</div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-link nav-link-active" onclick="scrollToSection('hero')">
+            Home
+          </button>
+          <button class="nav-link" onclick="scrollToSection('dashboard')">
+            Dashboard
+          </button>
+          <button class="nav-link" onclick="scrollToSection('workouts')">
+            Workouts
+          </button>
+          <button class="nav-link" onclick="scrollToSection('progress')">
+            Progress
+          </button>
+          <button class="nav-link" onclick="scrollToSection('admin')">
+            Admin
+          </button>
+          <button class="nav-link" onclick="scrollToSection('tools')">
+            Tools
+          </button>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="nav-cta small">
+            🌙 Dark
+          </button>
+          <button class="nav-cta" onclick="openLoginModal()">
+            Sign in
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="app-main" id="top">
+      <!-- HERO SECTION -->
+      <section class="landing" id="hero">
+        <div class="landing-hero">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            FireFit Pro · Fitness Management System
+          </div>
+          <h1 class="landing-title">
+            Control your <span class="highlight">workouts, habits</span>
+            and weekly progress in one place.
+          </h1>
+          <p class="landing-subtitle">
+            FireFit is a web-based fitness dashboard that helps you plan training
+            sessions, monitor activity and review your performance week by week.
+          </p>
+
+          <div class="landing-actions">
+            <button class="btn-primary" onclick="scrollToSection('dashboard')">
+              Open dashboard
+            </button>
+            <button class="btn-ghost" onclick="scrollToSection('workouts')">
+              <span>▶</span> View workout library
+            </button>
+          </div>
+
+          <div class="landing-meta">
+            <div class="meta-pill">
+              <span class="meta-label">Weekly workouts</span>
+              <span class="meta-value" id="meta-workouts">5 sessions</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-label">Minutes trained</span>
+              <span class="meta-value">260 min</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-label">Current streak</span>
+              <span class="meta-value" id="streak-label">4 days 🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT STATS PANEL -->
+        <aside class="landing-visual">
+          <div class="visual-header">
+            <div>
+              <p class="visual-title">Weekly snapshot</p>
+              <p class="visual-chip">Overview of your current training load</p>
+            </div>
+            <span class="visual-tag">Web app</span>
+          </div>
+
+          <div class="visual-grid">
+            <div class="visual-card">
+              <p class="visual-label">Total sessions</p>
+              <p class="visual-value" id="summary-total">5</p>
+              <p class="visual-chip">This week</p>
+            </div>
+            <div class="visual-card">
+              <p class="visual-label">Minutes logged</p>
+              <p class="visual-value">260 min</p>
+              <div class="progress-outer animate">
+                <div class="progress-inner" style="width: 72%"></div>
+              </div>
+            </div>
+            <div class="visual-card">
+              <p class="visual-label">Calories burned</p>
+              <p class="visual-value">1850 kcal</p>
+              <p class="visual-chip">Approximate</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- DASHBOARD SECTION -->
+      <section class="section" id="dashboard">
+        <h2 class="section-title">Dashboard</h2>
+        <p class="stat-desc" style="margin-bottom: 10px">
+          The FireFit dashboard brings together today&apos;s plan, your active streak
+          and a quick summary of how much work you&apos;ve done this week.
+        </p>
+
+        <div class="dashboard-grid">
+          <!-- Today workout -->
+          <div class="card">
+            <p class="visual-label">Today&apos;s workout</p>
+            <p class="stat-value">Full Body Hybrid</p>
+            <p class="stat-desc">
+              Strength + Cardio · 45 min · around 360 kcal.
+            </p>
+            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-primary btn-xs" onclick="startSession()">
+                Start session
+              </button>
+              <button
+                class="btn-ghost btn-xs-ghost"
+                onclick="scrollToSection('workouts')"
+              >
+                View full plan
+              </button>
+            </div>
+          </div>
+
+          <!-- Streak -->
+          <div class="card">
+            <p class="visual-label">Streak</p>
+            <p class="stat-value" id="streak-value">4 active days</p>
+            <p class="stat-desc">
+              Maintain at least 5 active days every week to keep your streak strong.
+            </p>
+            <div class="progress-outer animate" style="margin-top: 8px">
+              <div class="progress-inner" id="streak-bar" style="width: 60%"></div>
+            </div>
+          </div>
+
+          <!-- Weekly stats -->
+          <div class="card">
+            <p class="visual-label">Weekly summary</p>
+            <p class="stat-value" id="stat-total-workouts">5 sessions</p>
+            <p class="stat-desc">
+              Total workouts completed in the current week.
+            </p>
+            <span class="stat-badge">
+              ▲ Progress improving
+            </span>
+          </div>
+        </div>
+      </section>
+      <!-- ADMIN ANALYTICS SECTION -->
+<section class="section" id="admin">
+  <h2 class="section-title">Admin Analytics Dashboard</h2>
+
+  <p class="stat-desc" style="margin-bottom: 10px">
+    Administrative overview of user engagement, workout completion and platform performance.
+  </p>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <p class="visual-label">Registered Users</p>
+      <p class="stat-value">1,248</p>
+      <p class="stat-desc">
+        Total active users registered on FireFit Pro.
+      </p>
+    </div>
+
+    <div class="card">
+      <p class="visual-label">Workout Completion</p>
+      <p class="stat-value">82%</p>
+      <p class="stat-desc">
+        Weekly average workout completion rate.
+      </p>
+    </div>
+
+    <div class="card">
+      <p class="visual-label">Premium Members</p>
+      <p class="stat-value">328</p>
+      <p class="stat-desc">
+        Users subscribed to premium fitness plans.
+      </p>
+    </div>
+
+    <div class="card">
+      <p class="visual-label">Monthly Revenue</p>
+      <p class="stat-value">$12,480</p>
+      <p class="stat-desc">
+        Estimated monthly subscription revenue.
+      </p>
+    </div>
+  </div>
+</section>
+
+      <!-- WORKOUTS SECTION -->
+      <section class="section" id="workouts">
+        <h2 class="section-title">Workout plans</h2>
+        <p class="stat-desc" style="margin-bottom: 10px">
+          FireFit groups workouts into structured plans. You can search, filter,
+          mark sessions as complete and inspect the exercises inside each plan.
+        </p>
+
+        <div class="workout-toolbar">
+          <input
+            id="workout-search"
+            class="text-input"
+            type="text"
+            placeholder="Search workout by name..."
+          />
+          <div class="filter-chips">
+            <button class="chip chip-active" data-filter="All">All</button>
+            <button class="chip" data-filter="Strength">Strength</button>
+            <button class="chip" data-filter="Cardio">Cardio</button>
+            <button class="chip" data-filter="Core">Core</button>
+            <button class="chip" data-filter="Recovery">Recovery</button>
+          </div>
+        </div>
+
+        <div class="section-grid" id="workout-list"></div>
+      </section>
+
+      <!-- PROGRESS SECTION -->
+      <section class="section" id="progress">
+        <h2 class="section-title">Progress & analytics</h2>
+        <p class="stat-desc" style="margin-bottom: 10px">
+          Weekly activity is represented using lightweight visuals so you
+          can quickly understand on which days you push the hardest.
+        </p>
+
+        <div class="section-grid">
+          <div class="card">
+            <p class="visual-label">Sessions per day</p>
+            <div style="margin-top: 8px">
+              <div class="bar-row">
+                <span class="bar-label">Mon</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 75%"></div>
+                </div>
+                <span style="font-size: 0.75rem">3</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Tue</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 35%"></div>
+                </div>
+                <span style="font-size: 0.75rem">1</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Wed</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 55%"></div>
+                </div>
+                <span style="font-size: 0.75rem">2</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Thu</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 90%"></div>
+                </div>
+                <span style="font-size: 0.75rem">4</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Fri</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 45%"></div>
+                </div>
+                <span style="font-size: 0.75rem">2</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Sat</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 25%"></div>
+                </div>
+                <span style="font-size: 0.75rem">1</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Sun</span>
+                <div class="bar-track">
+                  <div class="bar-fill animate" style="width: 5%"></div>
+                </div>
+                <span style="font-size: 0.75rem">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="visual-label">Monthly goal</p>
+            <p
+              style="
+                font-size: 2rem;
+                font-weight: 700;
+                margin: 4px 0 4px;
+              "
+            >
+              72%
+            </p>
+            <p class="stat-desc">
+              Percentage of the current monthly training goal already completed.
+            </p>
+
+            <div class="progress-outer animate" style="margin-top: 12px">
+              <div class="progress-inner" style="width: 72%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEKLY PLANNER -->
+        <div class="section" style="margin-top: 20px">
+          <h3 class="section-title">Weekly workout planner</h3>
+          <div class="planner-grid">
+            <div class="planner-card">
+              <p class="planner-day">Mon</p>
+              <p class="planner-text">Push Day – Chest &amp; Triceps</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Tue</p>
+              <p class="planner-text">HIIT Cardio – Fat Burn</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Wed</p>
+              <p class="planner-text">Active Recovery &amp; Mobility</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Thu</p>
+              <p class="planner-text">Pull Day – Back &amp; Biceps</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Fri</p>
+              <p class="planner-text">Leg Day – Quads &amp; Glutes</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Sat</p>
+              <p class="planner-text">Core &amp; Abs Finisher</p>
+            </div>
+            <div class="planner-card">
+              <p class="planner-day">Sun</p>
+              <p class="planner-text">Rest / Light walk</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- PERFORMANCE CHART -->
+<section class="section">
+  <h2 class="section-title">Performance Analytics</h2>
+
+  <p class="stat-desc" style="margin-bottom: 10px">
+    Weekly calorie burn and activity tracking overview.
+  </p>
+
+  <div class="card">
+    <canvas id="progressChart"></canvas>
+  </div>
+</section>
+
+      <!-- TOOLS SECTION -->
+      <section class="section" id="tools">
+        <h2 class="section-title">Tools & trackers</h2>
+        <p class="stat-desc" style="margin-bottom: 10px">
+          FireFit also provides basic tools to manage profile, calculate BMI,
+          estimate calories, time your workouts and simulate steps — all in the
+          browser using only frontend logic.
+        </p>
+
+        <div class="tools-grid">
+          <!-- PROFILE & BMI -->
+          <div class="card">
+            <p class="visual-label">Profile &amp; BMI</p>
+            <div class="profile-grid">
+              <div>
+                <label class="field-label">Name</label>
+                <input id="profile-name" class="text-input" type="text" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="field-label">Height (cm)</label>
+                <input id="profile-height" class="text-input" type="number" min="50" max="250" />
+              </div>
+              <div>
+                <label class="field-label">Weight (kg)</label>
+                <input id="profile-weight" class="text-input" type="number" min="20" max="250" />
+              </div>
+              <div>
+                <label class="field-label">Weekly goal (sessions)</label>
+                <input id="profile-goal" class="text-input" type="number" min="1" max="14" />
+              </div>
+            </div>
+            <button class="btn-primary btn-xs" style="margin-top: 8px" onclick="calculateBMI()">
+              Calculate BMI
+            </button>
+            <p class="stat-desc" id="bmi-result" style="margin-top: 6px">
+              BMI: —
+            </p>
+            <p class="stat-desc" id="bmi-category"></p>
+          </div>
+
+          <!-- CALORIE COUNTER -->
+          <div class="card">
+            <p class="visual-label">Quick calorie estimator</p>
+            <label class="field-label">Food item</label>
+            <select id="food-select" class="text-input">
+              <option value="banana">Banana (1 medium)</option>
+              <option value="egg">Boiled Egg (1)</option>
+              <option value="milk">Milk (1 glass)</option>
+              <option value="rice">Cooked Rice (1 cup)</option>
+              <option value="chapati">Chapati (1)</option>
+              <option value="apple">Apple (1 medium)</option>
+            </select>
+
+            <label class="field-label" style="margin-top: 8px;">Quantity</label>
+            <input
+              id="food-qty"
+              class="text-input"
+              type="number"
+              value="1"
+              min="1"
+              step="1"
+            />
+
+            <button class="btn-primary btn-xs" style="margin-top: 8px" onclick="updateCalories()">
+              Calculate calories
+            </button>
+
+            <p class="stat-desc" id="calorie-result" style="margin-top: 6px">
+              Total calories: —
+            </p>
+          </div>
+
+          <!-- WORKOUT TIMER -->
+          <div class="card">
+            <p class="visual-label">Workout timer</p>
+            <p id="timer-display" class="timer-display">00:00</p>
+            <div class="timer-actions">
+              <button id="timer-start" class="btn-xs">Start</button>
+              <button id="timer-pause" class="btn-xs btn-ghost">Pause</button>
+              <button id="timer-reset" class="btn-xs btn-ghost">Reset</button>
+            </div>
+            <p class="stat-desc">
+              Use this timer for AMRAP sets, intervals or static holds.
+            </p>
+          </div>
+
+          <!-- STEP COUNTER -->
+          <div class="card">
+            <p class="visual-label">Step simulator</p>
+            <p id="steps-display" class="timer-display">0 steps</p>
+            <div class="timer-actions">
+              <button id="steps-start" class="btn-xs">Start walk</button>
+              <button id="steps-stop" class="btn-xs btn-ghost">Stop</button>
+            </div>
+            <p class="stat-desc">
+              Simulated step counter to demonstrate how activity tracking can be
+              visualised in FireFit.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>FireFit Pro · Fitness Management Dashboard</p>
+      <p class="footer-sub">
+        Designed and developed by Abhi as a frontend fitness management application.
+      </p>
+    </footer>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeLoginModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeLoginModal()">✕</button>
+      <h3 class="modal-title">Sign in to FireFit Pro</h3>
+      <p class="modal-subtitle">
+        Access your personalised dashboard and workout plans.
+      </p>
+      <form class="modal-form" onsubmit="handleLoginSubmit(event)">
+        <label class="modal-label">
+          Email
+          <input type="email" class="modal-input" required placeholder="you@example.com" />
+        </label>
+        <label class="modal-label">
+          Password
+          <input type="password" class="modal-input" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn-primary modal-submit">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WORKOUT DETAIL MODAL – exercises + play buttons -->
+  <div id="workout-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeWorkoutModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeWorkoutModal()">✕</button>
+      <h3 id="workout-modal-title" class="modal-title"></h3>
+      <p id="workout-modal-meta" class="modal-subtitle"></p>
+      <ul id="workout-modal-list" class="exercise-list"></ul>
+      <button class="btn-ghost modal-submit" onclick="closeWorkoutModal()">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- VIDEO MODAL – opens when any exercise play icon is clicked -->
+  <div id="video-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeVideoModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeVideoModal()">✕</button>
+      <h3 id="video-modal-title" class="modal-title"></h3>
+      <video
+        id="video-modal-player"
+        controls
+        autoplay
+        loop
+        style="width: 100%; border-radius: 14px; margin-top: 8px;"
+      ></video>
+    </div>
+  </div>
+
+  <!-- TOAST / NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
